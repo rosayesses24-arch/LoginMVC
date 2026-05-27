@@ -16,6 +16,7 @@ public class AuthController {
         this.view = view;
 
         this.view.addLoginListener(new LoginListener());
+        this.view.addRegistroListener(new RegistroListener());
     }
 
     public void iniciar() {
@@ -36,5 +37,16 @@ public class AuthController {
                 view.setMensaje("Usuario o contraseña incorrectos");
             }
         }
+        
     }
+    class RegistroListener implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            view.mostrarRegistro();
+        }
+    }
+
+
 }

@@ -11,6 +11,7 @@ public class AuthView extends JFrame {
     private JPasswordField txtPassword;
     private JButton btnLogin;
     private JLabel lblMensaje;
+    private JButton btnRegistro;
 
     public AuthView() {
     setTitle("Login");
@@ -85,6 +86,11 @@ public class AuthView extends JFrame {
     lblMensaje.setForeground(Color.RED);
     panel.add(lblMensaje, gbc);
     
+    btnRegistro = new JButton("Ir a registro");
+
+    gbc.gridy = 5;
+    panel.add(btnRegistro, gbc);
+    
     fondo.add(panel, new GridBagConstraints());
     
     setContentPane(fondo);
@@ -104,6 +110,75 @@ public class AuthView extends JFrame {
 
     public void addLoginListener(ActionListener listener) {
         btnLogin.addActionListener(listener);
+    }
+    public void addRegistroListener(ActionListener listener) {
+        btnRegistro.addActionListener(listener);
+    }
+    public void mostrarRegistro() {
+    	JFrame registro = new JFrame("Registro");
+        registro.setSize(400, 500);
+        registro.setLocationRelativeTo(null);
+        registro.setLayout(null);
+        
+        JLabel titulo = new JLabel("Registro");
+        titulo.setBounds(120, 30, 200, 40);
+        titulo.setFont(new Font("Arial", Font.BOLD, 25));
+        registro.add(titulo);
+        
+        JLabel lblUser = new JLabel("Usuario:");
+        lblUser.setBounds(50, 100, 100, 30);
+        registro.add(lblUser);
+
+        JTextField txtUser = new JTextField();
+        txtUser.setBounds(150, 100, 180, 30);
+        registro.add(txtUser);
+
+        JLabel lblPass = new JLabel("Contraseña:");
+        lblPass.setBounds(50, 160, 100, 30);
+        registro.add(lblPass);
+
+        JPasswordField txtPass = new JPasswordField();
+        txtPass.setBounds(150, 160, 180, 30);
+        registro.add(txtPass);
+
+        JButton crear = new JButton("Crear cuenta");
+        crear.setBounds(100, 250, 180, 40);
+        registro.add(crear);
+
+        JLabel mensaje = new JLabel("");
+        mensaje.setBounds(80, 320, 250, 30);
+        registro.add(mensaje);
+        
+        crear.addActionListener(e -> {
+
+            boolean valido = true;
+
+            String usuario = txtUser.getText();
+            String password = new String(txtPass.getPassword());
+
+            if(usuario.equals("") || usuario.contains(" ")) {
+                txtUser.setBorder(BorderFactory.createLineBorder(Color.RED, 2));
+                valido = false;
+            } else {
+                txtUser.setBorder(BorderFactory.createLineBorder(Color.GREEN, 2));
+            }
+
+            if(password.length() < 4) {
+                txtPass.setBorder(BorderFactory.createLineBorder(Color.RED, 2));
+                valido = false;
+            } else {
+                txtPass.setBorder(BorderFactory.createLineBorder(Color.GREEN, 2));
+            }
+
+            if(valido) {
+                mensaje.setText("Registro exitoso");
+            } else {
+                mensaje.setText("Corrige los errores");
+            }
+        });
+
+        registro.setVisible(true);
+        
     }
 }
 
